@@ -14,7 +14,6 @@
   "keywords": [
     "n8n-community-node-package",
     "n8n",
-    "tribunl",
     "ai-agents",
     "evaluation",
     "pay-on-complete",
@@ -34,10 +33,16 @@
   "name": "n8n-nodes-tribunl",
   "scripts": {
     "build": "node scripts/build.js",
-    "check": "node --check src/lib/tribunl.js && node --check src/nodes/Tribunl/Tribunl.node.js && node --check src/credentials/TribunlApi.credentials.js && node --check scripts/build.js",
+    "check": "node --check src/lib/tribunl.js && node --check src/nodes/Tribunl/Tribunl.node.js && node --check src/credentials/TribunlApi.credentials.js",
     "test": "node scripts/build.js && node --test"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "bugs": {
+    "url": "https://github.com/tribunl/n8n-nodes-tribunl/issues"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.7.4"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/tribunl/n8n-nodes-tribunl.git"
