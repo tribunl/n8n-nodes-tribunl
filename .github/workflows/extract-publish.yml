@@ -1,0 +1,39 @@
+name: extract
+on:
+  push:
+    paths: ['.github/workflows/extract-publish.yml']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract matching contents
+        env:
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          set -eux
+          mkdir -p .tmp-extract
+          tar -xzf publish-workflow-20261222.tar.gz -C .tmp-extract
+          find .tmp-extract -maxdepth 4 -print | sort
+          case "$REPO" in
+            *n8n*) PAT='*n8n*' ;;
+            *zapier*) PAT='*zapier*' ;;
+            *make*) PAT='*make*' ;;
+            *) PAT="$REPO" ;;
+          esac
+          SRC=$(find .tmp-extract -type d -name "$REPO" | awk -F/ '{print NF, $0}' | sort -n | cut -d' ' -f2- | head -n1)
+          if [ -z "$SRC" ]; then SRC=$(find .tmp-extract -type d -iname "$PAT" -exec test -f '{}/README.md' ';' -print | awk -F/ '{print NF, $0}' | sort -n | cut -d' ' -f2- | head -n1); fi
+          if [ -z "$SRC" ]; then SRC=$(find .tmp-extract -type d -iname "$PAT" | awk -F/ '{print NF, $0}' | sort -n | cut -d' ' -f2- | head -n1); fi
+          test -n "$SRC"
+          echo "SRC=$SRC"
+          test -f "$SRC/README.md"
+          cp -a "$SRC"/. .
+          rm -rf .tmp-extract publish-workflow-20261222.tar.gz .github/workflows/extract-publish.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Publish $REPO contents"
+          git push
