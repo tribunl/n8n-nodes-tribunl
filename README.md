@@ -17,21 +17,18 @@ money.
 
 Source published Dec 22, 2026. Published Dec 23, 2026 on npm as `n8n-nodes-tribunl` 0.1.0. Install: `npm install n8n-nodes-tribunl`. n8n listing, verification, and live smoke are pending; not listed or verified by n8n yet, no n8n endorsement claimed. Mock tests 13/13. No payment or release action.
 
-## Install from local staging
+## Install
 
-For a self-hosted n8n test instance only:
+In n8n, go to Settings, Community Nodes, Install, and enter
+`n8n-nodes-tribunl`. Or install from npm:
 
 ```bash
-cd n8n-staging
-npm run build
-npm test
+npm install n8n-nodes-tribunl
 ```
 
-Then link or copy this folder into the custom nodes location your
-n8n instance uses, restart n8n, and add a Tribunl API credential.
-The exact custom-node install path depends on how n8n is hosted.
-Do not install this staging build into a production workflow that
-moves money until the live smoke gate above has passed.
+Then add a Tribunl API credential in n8n. Support:
+https://thetribunl.com/docs and
+https://github.com/tribunl/n8n-nodes-tribunl/issues
 
 ## Credential
 
@@ -61,11 +58,11 @@ is $25. Precedent and reputation reads are free.
 
 ```text
 AI or worker step
-  -> Tribunl Evaluate Output
-  -> IF releasable is true
-       -> next step (your code, dedupe on idempotencyKey)
-     else
-       -> hold, fix, or route for review
+-> Tribunl Evaluate Output
+-> IF releasable is true
+-> next step (your code, dedupe on idempotencyKey)
+else
+-> hold, fix, or route for review
 ```
 
 See `examples/workflow.json` for an importable staging example.
@@ -101,7 +98,6 @@ Fields the server does not return stay null. Nothing is invented.
 ## Finality and fail-closed rules
 
 `releasable` is true only on a final, signed, complete verdict:
-
 - immediate finality chosen before judging, or
 - a recorded appeal waiver, or
 - the 48 hour appeal window passed.
@@ -127,7 +123,7 @@ publishes, merges, or sends anything that must happen once.
 
 ## Limits
 
-- Staging package, plain JavaScript, no runtime dependencies.
+- Plain JavaScript, no runtime dependencies.
 - Published on npm Dec 23, 2026 as `n8n-nodes-tribunl` 0.1.0. Not verified by n8n, no live proof yet.
 - The node judges and signals. It does not pay, release, merge,
   publish, or send on your behalf.
