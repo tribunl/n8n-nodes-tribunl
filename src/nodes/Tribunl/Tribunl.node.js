@@ -308,6 +308,7 @@ class Tribunl {
           pollIntervalSeconds: get('pollIntervalSeconds', 5),
           failClosed: get('failClosed', true),
           includeRaw: get('includeRaw', false),
+          sleepFn: deps.sleepFn,
         });
       } else if (operation === 'getVerdict') {
         json = await getVerdict(client, {
@@ -322,6 +323,7 @@ class Tribunl {
           pollIntervalSeconds: get('pollIntervalSeconds', 5),
           failClosed: get('failClosed', true),
           includeRaw: get('includeRaw', false),
+          sleepFn: deps.sleepFn,
         });
       } else if (operation === 'precedent') {
         const raw = await client.precedent({
