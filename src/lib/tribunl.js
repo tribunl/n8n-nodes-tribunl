@@ -281,33 +281,31 @@ function normalizeTask(task, opts = {}) {
 
 function createClient({ fetchFn, baseUrl, apiKey, timeoutMs = 30000 }) {
   const root = String(baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
-  const doFetch = fetchFn || globalThis.fetch;
+  const doFetch = fetchFn || (typeof fetch === 'function' ? fetch : null);
   if (typeof doFetch !== 'function') throw new Error('No fetch implementation available.');
 
   async function request(path, { method = 'GET', body, auth = true } = {}) {
     const headers = { 'Content-Type': 'application/json' };
     if (auth && apiKey) headers['X-API-Key'] = apiKey;
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller
-      ? setTimeout(() => controller.abort(), Math.max(1000, timeoutMs))
-      : null;
+    const signal =
+      typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+        ? AbortSignal.timeout(Math.max(1000, timeoutMs))
+        : undefined;
     let res;
     try {
       res = await doFetch(`${root}${path}`, {
         method,
         headers,
         body: body === undefined ? undefined : JSON.stringify(body),
-        signal: controller ? controller.signal : undefined,
+        signal,
       });
     } catch (err) {
-      if (err && err.name === 'AbortError') {
+      if (err && (err.name === 'AbortError' || err.name === 'TimeoutError')) {
         const timeout = new Error(`Tribunl request timed out after ${timeoutMs}ms.`);
         timeout.code = 'timeout';
         throw timeout;
       }
       throw err;
-    } finally {
-      if (timer) clearTimeout(timer);
     }
     const text = await res.text();
     let parsed = null;
@@ -384,10 +382,6 @@ function createClient({ fetchFn, baseUrl, apiKey, timeoutMs = 30000 }) {
   };
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
 async function pollToTerminal({ client, taskId, timeoutSeconds, intervalSeconds, sleepFn }) {
   const deadline = Date.now() + Math.max(0, timeoutSeconds) * 1000;
   let lastTask = null;
@@ -403,7 +397,13 @@ async function pollToTerminal({ client, taskId, timeoutSeconds, intervalSeconds,
       err.task = lastTask;
       throw err;
     }
-    await (sleepFn || sleep)(Math.max(0, intervalSeconds) * 1000);
+    if (typeof sleepFn !== 'function') {
+        const err = new Error('No sleep implementation available for polling.');
+        err.code = 'sleep-unavailable';
+        err.task = lastTask;
+        throw err;
+      }
+      await sleepFn(Math.max(0, intervalSeconds) * 1000);
   }
 }
 
