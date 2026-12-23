@@ -15,7 +15,7 @@ money.
 
 ## Status, honestly
 
-Source published Dec 22, 2026. Published Dec 23, 2026 on npm as `n8n-nodes-tribunl` 0.1.0. Install: `npm install n8n-nodes-tribunl`. n8n listing, verification, and live smoke are pending; not listed or verified by n8n yet, no n8n endorsement claimed. Mock tests 13/13. No payment or release action.
+Published on npm as `n8n-nodes-tribunl` 0.1.3. Scanner passes; submitted to the Creator Portal for verified review. Not yet verified or listed by n8n, and live smoke is pending; no n8n endorsement claimed. Install: `npm install n8n-nodes-tribunl`. Mock tests 13/13. No payment or release action.
 
 ## Install
 
@@ -124,7 +124,7 @@ publishes, merges, or sends anything that must happen once.
 ## Limits
 
 - Plain JavaScript, no runtime dependencies.
-- Published on npm Dec 23, 2026 as `n8n-nodes-tribunl` 0.1.0. Not verified by n8n, no live proof yet.
+- Published on npm as `n8n-nodes-tribunl` 0.1.3; scanner passes; submitted to the Creator Portal for verified review. Not yet verified or listed by n8n; live smoke pending.
 - The node judges and signals. It does not pay, release, merge,
   publish, or send on your behalf.
 - A complete verdict is evidence about the checked work against
