@@ -2,6 +2,15 @@
 
 const { createClient, evaluateOutput, getVerdict } = require('../../lib/tribunl');
 
+function loadSleep() {
+  try {
+    const workflow = require('n8n-workflow');
+    return typeof workflow.sleep === 'function' ? workflow.sleep : null;
+  } catch {
+    return null;
+  }
+}
+
 const finalityField = {
   displayName: 'Finality',
   name: 'finality',
@@ -266,6 +275,7 @@ class Tribunl {
   async execute() {
     const items = this.getInputData();
     const credentials = await this.getCredentials('tribunlApi');
+    const deps = { sleepFn: loadSleep() };
     const client = createClient({
       baseUrl: credentials.baseUrl,
       apiKey: credentials.apiKey,
