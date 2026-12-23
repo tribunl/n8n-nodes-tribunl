@@ -15,7 +15,7 @@ money.
 
 ## Status, honestly
 
-Source published Dec 22, 2026. Platform submission/review pending; not listed or verified by the platform yet. Mock tests pass; live smoke pending. No payment or release action.
+Source published Dec 22, 2026. Published Dec 23, 2026 on npm as `n8n-nodes-tribunl` 0.1.0. Install: `npm install n8n-nodes-tribunl`. n8n listing, verification, and live smoke are pending; not listed or verified by n8n yet, no n8n endorsement claimed. Mock tests 13/13. No payment or release action.
 
 ## Install from local staging
 
@@ -128,7 +128,7 @@ publishes, merges, or sends anything that must happen once.
 ## Limits
 
 - Staging package, plain JavaScript, no runtime dependencies.
-- Not published, not verified by n8n, no live proof yet.
+- Published on npm Dec 23, 2026 as `n8n-nodes-tribunl` 0.1.0. Not verified by n8n, no live proof yet.
 - The node judges and signals. It does not pay, release, merge,
   publish, or send on your behalf.
 - A complete verdict is evidence about the checked work against
