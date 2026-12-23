@@ -1,5 +1,8 @@
 {
-  "author": "Tribunl",
+  "author": {
+    "name": "Tribunl",
+    "email": "support@thetribunl.com"
+  },
   "description": "Tribunl node for n8n: check this output before the next step runs, with an independent complete or reject verdict and a releasable signal for branching.",
   "engines": {
     "node": ">=20"
@@ -31,12 +34,15 @@
     ]
   },
   "name": "n8n-nodes-tribunl",
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
   "scripts": {
     "build": "node scripts/build.js",
     "check": "node --check src/lib/tribunl.js && node --check src/nodes/Tribunl/Tribunl.node.js && node --check src/credentials/TribunlApi.credentials.js",
     "test": "node scripts/build.js && node --test"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "bugs": {
     "url": "https://github.com/tribunl/n8n-nodes-tribunl/issues"
   },
