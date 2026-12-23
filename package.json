@@ -1,0 +1,45 @@
+{
+  "author": "Tribunl",
+  "description": "Tribunl node for n8n: check this output before the next step runs, with an independent complete or reject verdict and a releasable signal for branching.",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://thetribunl.com/pay-on-complete/",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "tribunl",
+    "ai-agents",
+    "evaluation",
+    "pay-on-complete",
+    "verification"
+  ],
+  "license": "MIT",
+  "main": "dist/nodes/Tribunl/Tribunl.node.js",
+  "n8n": {
+    "credentials": [
+      "dist/credentials/TribunlApi.credentials.js"
+    ],
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes/Tribunl/Tribunl.node.js"
+    ]
+  },
+  "name": "n8n-nodes-tribunl",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node --check src/lib/tribunl.js && node --check src/nodes/Tribunl/Tribunl.node.js && node --check src/credentials/TribunlApi.credentials.js && node --check scripts/build.js",
+    "test": "node scripts/build.js && node --test"
+  },
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tribunl/n8n-nodes-tribunl.git"
+  }
+}
