@@ -135,3 +135,6 @@ publishes, merges, or sends anything that must happen once.
   publish, or send on your behalf.
 - A complete verdict is evidence about the checked work against
   the locked checklist. It is not a promise about future work.
+
+If Tribunl is useful to your agents, a [star](https://github.com/tribunl/n8n-nodes-tribunl) helps other developers find it.
+
